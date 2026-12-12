@@ -10,6 +10,7 @@ const { MongoUserRepository } = require('../../src/repositories/mongo/userReposi
 const { MongoEventRepository } = require('../../src/repositories/mongo/eventRepository');
 const { MongoBookingRepository } = require('../../src/repositories/mongo/bookingRepository');
 const { buildContainer } = require('../../src/container');
+const { connectDatabase } = require('../../src/db');
 const {
   userRepositoryContract,
   eventRepositoryContract,
@@ -23,7 +24,7 @@ let mongo;
 
 beforeAll(async () => {
   mongo = await MongoMemoryServer.create();
-  await mongoose.connect(mongo.getUri());
+  await connectDatabase(mongo.getUri());
   await Promise.all(Object.values(mongoose.models).map((model) => model.init()));
 });
 

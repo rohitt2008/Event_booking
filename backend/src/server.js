@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
 const { loadConfig } = require('./config');
 const { buildContainer } = require('./container');
+const { connectDatabase } = require('./db');
 const { MongoUserRepository } = require('./repositories/mongo/userRepository');
 const { MongoEventRepository } = require('./repositories/mongo/eventRepository');
 const { MongoBookingRepository } = require('./repositories/mongo/bookingRepository');
@@ -8,7 +8,7 @@ const { MongoBookingRepository } = require('./repositories/mongo/bookingReposito
 async function start() {
   const config = loadConfig();
 
-  await mongoose.connect(config.mongoUri);
+  await connectDatabase(config.mongoUri);
   console.log('Connected to MongoDB');
 
   const { app } = buildContainer({

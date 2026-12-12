@@ -5,8 +5,8 @@
  *   npm run seed
  *   ADMIN_EMAIL=me@example.com ADMIN_PASSWORD=supersecret npm run seed
  */
-const mongoose = require('mongoose');
 const { loadConfig } = require('../src/config');
+const { connectDatabase, disconnectDatabase } = require('../src/db');
 const { PasswordHasher } = require('../src/services/passwordHasher');
 const { EventService } = require('../src/services/eventService');
 const { MongoEventRepository } = require('../src/repositories/mongo/eventRepository');
@@ -30,7 +30,7 @@ const SAMPLE_EVENTS = [
 
 async function seed() {
   const config = loadConfig();
-  await mongoose.connect(config.mongoUri);
+  await connectDatabase(config.mongoUri);
 
   const email = (process.env.ADMIN_EMAIL || 'admin@eventbooking.dev').toLowerCase();
   const password = process.env.ADMIN_PASSWORD || 'Admin@123';
@@ -58,4 +58,4 @@ seed()
     console.error('Seeding failed:', error.message);
     process.exitCode = 1;
   })
-  .finally(() => mongoose.disconnect());
+  .finally(() => disconnectDatabase());
