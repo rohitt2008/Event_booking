@@ -19,6 +19,7 @@ seats and cancel bookings. Admins manage the event catalogue.
 - [Business rules and how they are enforced](#business-rules-and-how-they-are-enforced)
 - [Screenshots](#screenshots)
 - [Test report](#test-report)
+- [My AI Usage](#my-ai-usage)
 
 ## Features
 
@@ -213,3 +214,22 @@ Mobile:
 Backend line coverage is about 96% and frontend line coverage about 86%.
 The full report, with every test name and per-file coverage, is in
 [docs/test-report.md](docs/test-report.md).
+
+## My AI Usage
+
+### Tools I used
+
+- **Claude (Anthropic)** for planning, backend TDD implementation, debugging, frontend UI, and documentation.
+
+### How I used it
+
+- **Planning.** Shared the kata specification to align on the MERN stack, layered folder architecture (`routes` → `services` → `repositories`), and a red-green-refactor commit workflow.
+- **Backend & TDD.** Drafted unit, API, and repository contract specs test-first, then implemented the domain rules, Express routes, and MongoDB repositories to make each suite pass.
+- **Debugging.** Diagnosed the MongoDB integration test failure in CI (`Missing required sub-document 'driver'`) caused by the MongoDB driver dynamically importing `os` inside Jest's sandbox, and fixed it by passing `os` explicitly in `backend/src/db.js`.
+- **Frontend.** Built the React + Tailwind CSS ticket-booking UI, responsive filters, and Vitest/Testing Library component and page tests.
+
+The unedited AI chat history / share links are tracked in the [`prompts/`](prompts/) folder.
+
+### Reflection
+
+Using an AI assistant accelerated scaffolding, boilerplate, and exhaustive edge-case test writing (such as concurrent booking/cancellation and date-range edge cases), letting me focus on verifying business rules, architecture boundaries, and UI behavior. Reviewing each red-green step and running repository contracts against real MongoDB caught integration issues early that pure mocks would have missed.
