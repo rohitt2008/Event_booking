@@ -1,1 +1,151 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1b1f3b;
+  --color-ink-soft: #4b5070;
+  --color-ink-faint: #8a8fa8;
+  --color-paper: #f4f6fa;
+  --color-line: #dde2ec;
+  --color-danger: #c62f4b;
+  --color-success: #0f8a5f;
+
+  /* Ticket stock colours, one per category. */
+  --color-concert: #e8457c;
+  --color-conference: #2f6beb;
+  --color-sports: #12a36f;
+  --color-theatre: #7a4fe0;
+  --color-comedy: #d98a06;
+  --color-workshop: #e2602f;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-conference);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* The perforated tear line between a ticket and its stub, with punched notches. */
+  .ticket-seam {
+    position: relative;
+    border-left: 2px dashed rgb(255 255 255 / 0.55);
+  }
+  .ticket-seam::before,
+  .ticket-seam::after {
+    content: "";
+    position: absolute;
+    left: -11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: var(--color-paper);
+  }
+  .ticket-seam::before {
+    top: -10px;
+  }
+  .ticket-seam::after {
+    bottom: -10px;
+  }
+
+  .stamp {
+    font-family: var(--font-display);
+    font-stretch: 75%;
+    font-weight: 800;
+    border: 3px solid currentColor;
+    border-radius: 6px;
+    padding: 0.1rem 0.45rem;
+    transform: rotate(-14deg);
+    letter-spacing: 0.02em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 0.65rem;
+    padding: 0.6rem 1.05rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.15s, color 0.15s, transform 0.1s;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: white;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #2c3160;
+  }
+  .btn-primary:disabled {
+    background: var(--color-line);
+    color: var(--color-ink-soft);
+  }
+  .btn-quiet {
+    color: var(--color-ink);
+    background: transparent;
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: rgb(27 31 59 / 0.06);
+  }
+  .btn-danger {
+    color: var(--color-danger);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: rgb(198 47 75 / 0.08);
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    border-radius: 0.65rem;
+    border: 1px solid var(--color-line);
+    background: white;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.95rem;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgb(47 107 235 / 0.25);
+  }
+  .label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    margin-bottom: 0.35rem;
+  }
+}
