@@ -1,6 +1,7 @@
 const { createApp } = require('./app');
 const { AuthService } = require('./services/authService');
 const { EventService } = require('./services/eventService');
+const { BookingService } = require('./services/bookingService');
 const { TokenService } = require('./services/tokenService');
 const { PasswordHasher } = require('./services/passwordHasher');
 
@@ -13,6 +14,7 @@ const systemClock = { now: () => new Date() };
 function buildContainer({
   userRepository,
   eventRepository,
+  bookingRepository,
   clock = systemClock,
   jwtSecret,
   jwtExpiresIn = '1d',
@@ -26,9 +28,10 @@ function buildContainer({
     tokenService,
   });
   const eventService = new EventService({ eventRepository, clock });
+  const bookingService = new BookingService({ bookingRepository, eventRepository, clock });
 
-  const app = createApp({ authService, eventService, tokenService, corsOrigin });
-  return { app, authService, eventService, tokenService };
+  const app = createApp({ authService, eventService, bookingService, tokenService, corsOrigin });
+  return { app, authService, eventService, bookingService, tokenService };
 }
 
 module.exports = { buildContainer };

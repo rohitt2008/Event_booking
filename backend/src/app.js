@@ -4,6 +4,7 @@ const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 const { authenticate } = require('./middleware/auth');
 const { authRoutes } = require('./routes/authRoutes');
 const { eventRoutes } = require('./routes/eventRoutes');
+const { eventBookingRoutes, bookingRoutes } = require('./routes/bookingRoutes');
 
 /**
  * Builds the Express application.
@@ -25,6 +26,10 @@ function createApp(dependencies = {}) {
 
   if (dependencies.tokenService) {
     const signedIn = authenticate(dependencies.tokenService);
+    if (dependencies.bookingService) {
+      app.use('/api/events', signedIn, eventBookingRoutes(dependencies));
+      app.use('/api/bookings', signedIn, bookingRoutes(dependencies));
+    }
     if (dependencies.eventService) app.use('/api/events', signedIn, eventRoutes(dependencies));
   }
 

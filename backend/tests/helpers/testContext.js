@@ -1,6 +1,7 @@
 const { buildContainer } = require('../../src/container');
 const { InMemoryUserRepository } = require('../../src/repositories/memory/userRepository');
 const { InMemoryEventRepository } = require('../../src/repositories/memory/eventRepository');
+const { InMemoryBookingRepository } = require('../../src/repositories/memory/bookingRepository');
 const { fixedClock } = require('./fixtures');
 
 /**
@@ -11,6 +12,7 @@ function createTestContext({ clock = fixedClock() } = {}) {
   const repositories = {
     userRepository: new InMemoryUserRepository(),
     eventRepository: new InMemoryEventRepository(),
+    bookingRepository: new InMemoryBookingRepository(),
   };
   const container = buildContainer({
     ...repositories,
