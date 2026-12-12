@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
+const { authRoutes } = require('./routes/authRoutes');
 
 /**
  * Builds the Express application.
@@ -15,6 +16,10 @@ function createApp(dependencies = {}) {
   app.use(express.json());
 
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+
+  if (dependencies.authService) {
+    app.use('/api/auth', authRoutes(dependencies));
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);
