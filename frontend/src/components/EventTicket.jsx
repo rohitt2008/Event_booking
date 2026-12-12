@@ -53,7 +53,7 @@ export default function EventTicket({ event, now = new Date(), isAdmin = false, 
         <span className="mt-1 text-xs opacity-90">{date.time}</span>
         <span className="mt-3 text-xs font-semibold">{event.seatsAvailable > 0 ? seatsLabel(event.seatsAvailable) : 'No seats left'}</span>
         {event.seatsAvailable === 0 && (
-          <span className="stamp absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/95 text-lg text-danger" aria-hidden="true">
+          <span className="stamp absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-white/95 text-base text-danger" aria-hidden="true">
             Sold out
           </span>
         )}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import EventTicket from '../components/EventTicket'
-import EventFilters, { toSearchParams } from '../components/EventFilters'
+import EventFilters from '../components/EventFilters'
+import { toSearchParams } from '../lib/filters'
 import BookingDialog from '../components/BookingDialog'
 import EventFormDialog from '../components/EventFormDialog'
 import AddSeatsDialog from '../components/AddSeatsDialog'

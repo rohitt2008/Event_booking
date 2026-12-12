@@ -1,20 +1,13 @@
 import { useState } from 'react'
 import { CATEGORIES } from '../lib/events'
 import { categoryStyle } from '../lib/categories'
-
-export const EMPTY_FILTERS = { name: '', venue: '', category: '', from: '', to: '', minPrice: '', maxPrice: '' }
-
-/** Turns local calendar dates from the inputs into an ISO range covering whole days. */
-export function toSearchParams(filters) {
-  const params = { ...filters }
-  if (filters.from) params.from = new Date(`${filters.from}T00:00:00`).toISOString()
-  if (filters.to) params.to = new Date(`${filters.to}T23:59:59.999`).toISOString()
-  return params
-}
+import { EMPTY_FILTERS } from '../lib/filters'
 
 /** Search box plus filters for venue, category, date range and price range. */
 export default function EventFilters({ onSearch, onClear, searching }) {
   const [filters, setFilters] = useState(EMPTY_FILTERS)
+  // On small screens the extra filters fold away behind a toggle; they are always shown from sm up.
+  const [open, setOpen] = useState(false)
   const update = (field) => (e) => setFilters({ ...filters, [field]: e.target.value })
 
   function submit(e) {
@@ -43,13 +36,22 @@ export default function EventFilters({ onSearch, onClear, searching }) {
           <button type="submit" className="btn btn-primary flex-1 sm:flex-none" disabled={searching}>
             Search
           </button>
+          <button
+            type="button"
+            className="btn btn-quiet ring-1 ring-line sm:hidden"
+            aria-expanded={open}
+            aria-controls="event-filters"
+            onClick={() => setOpen(!open)}
+          >
+            Filters
+          </button>
           <button type="button" className="btn btn-quiet ring-1 ring-line" onClick={clear}>
             Clear
           </button>
         </div>
       </div>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div id="event-filters" className={`mt-4 gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-5 ${open ? 'grid' : 'hidden'}`}>
         <div>
           <label htmlFor="filter-venue" className="label">Venue or city</label>
           <input id="filter-venue" className="field" value={filters.venue} onChange={update('venue')} />
