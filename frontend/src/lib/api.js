@@ -21,6 +21,8 @@ function toQueryString(params) {
  * fetch and the app can plug in its auth state.
  */
 export function createApi({ baseUrl = '', fetch = globalThis.fetch.bind(globalThis), getToken = () => null, onUnauthorized = () => {} }) {
+  const rootUrl = baseUrl.replace(/\/+$/, '')
+
   async function request(path, { method = 'GET', body } = {}) {
     const token = getToken()
     const headers = { Accept: 'application/json' }
@@ -29,7 +31,7 @@ export function createApi({ baseUrl = '', fetch = globalThis.fetch.bind(globalTh
 
     let response
     try {
-      response = await fetch(`${baseUrl}${path}`, {
+      response = await fetch(`${rootUrl}${path}`, {
         method,
         headers,
         body: body === undefined ? undefined : JSON.stringify(body),

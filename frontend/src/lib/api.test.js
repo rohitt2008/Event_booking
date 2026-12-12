@@ -81,4 +81,13 @@ describe('api client', () => {
     await expect(api.listMyBookings()).rejects.toThrow(ApiError)
     expect(onUnauthorized).toHaveBeenCalled()
   })
+
+  it('strips trailing slashes from baseUrl', async () => {
+    fetchMock.mockReturnValue(jsonResponse(200, []))
+    const trailingApi = createApi({ baseUrl: 'http://api.test///', fetch: fetchMock })
+
+    await trailingApi.listEvents()
+
+    expect(fetchMock.mock.calls[0][0]).toBe('http://api.test/api/events')
+  })
 })
