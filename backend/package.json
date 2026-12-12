@@ -33,7 +33,8 @@
     "collectCoverageFrom": [
       "src/**/*.js",
       "!src/server.js",
-      "!src/config/**",
+      "!src/config.js",
+      "!src/db.js",
       "!src/repositories/mongo/**"
     ]
   },

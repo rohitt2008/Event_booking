@@ -14,5 +14,10 @@ export default defineConfig({
     globals: true,
     setupFiles: './src/test/setup.js',
     css: false,
+    coverage: {
+      include: ['src/**'],
+      exclude: ['src/test/**', 'src/main.jsx', 'src/**/*.test.{js,jsx}'],
+      reporter: ['text', 'text-summary'],
+    },
   },
 })
