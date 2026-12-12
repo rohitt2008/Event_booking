@@ -10,7 +10,7 @@
     "test:integration": "jest --selectProjects integration --runInBand",
     "test:all": "jest --runInBand",
     "test:coverage": "jest --selectProjects unit --coverage",
-    "seed:admin": "node scripts/seedAdmin.js"
+    "seed": "node scripts/seed.js"
   },
   "jest": {
     "projects": [
